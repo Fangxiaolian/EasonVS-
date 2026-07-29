@@ -1,0 +1,6 @@
+# Personal tournament exports are local backups, not site assets.
+陶喆杯-*.json
+
+# Local editor and OS noise.
+.DS_Store
+Thumbs.db

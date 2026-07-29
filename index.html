@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双歌手杯：陈奕迅 × 陶喆</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="homeButton" class="brand-button" type="button" aria-label="回到双歌手杯首页">
+      <span class="brand-mark">DUO</span><span>双歌手杯</span>
+    </button>
+    <nav class="view-tabs" aria-label="主要页面">
+      <button class="tab-button active" type="button" data-view="home">比赛</button>
+      <button class="tab-button" type="button" data-view="library">曲库</button>
+      <button class="tab-button" type="button" data-view="rules">规则</button>
+    </nav>
+    <button id="audioStopButton" class="icon-button" type="button" aria-label="停止试听" title="停止试听" disabled>■</button>
+  </header>
+
+  <main>
+    <div id="loadingScreen" class="loading-screen" aria-live="polite">
+      <div class="loading-copy"><span class="skeleton-line wide"></span><span class="skeleton-line"></span><span class="skeleton-button"></span></div>
+    </div>
+
+    <section id="homeView" class="view-panel hidden">
+      <div class="home-intro">
+        <div>
+          <p class="signal-label">EASON CHAN × DAVID TAO</p>
+          <h1>先选出两边前百，<br><em>再让同名次相遇。</em></h1>
+          <p class="intro-copy">同名版本先一次选出代表，再进入四选一均衡积分赛。陈奕迅每首出场 2 次，陶喆每首出场 3 次；两份前百落定后，从第 100 名一路对决到第 1 名。</p>
+        </div>
+        <div class="home-mark" aria-hidden="true"><span>100</span><i>×</i><span>100</span></div>
+      </div>
+
+      <section class="entry-section" aria-labelledby="entryHeading">
+        <div class="section-heading"><div><p class="signal-label">TWO QUALIFIERS</p><h2 id="entryHeading">选择一条榜单开始</h2></div><p id="homeProgress" class="section-note"></p></div>
+        <div class="entry-grid">
+          <article class="entry-lane eason-lane">
+            <div class="entry-art" id="easonArt" aria-hidden="true"></div>
+            <div class="entry-copy"><span class="artist-index">01 / CANTONESE & MANDARIN</span><h3>陈奕迅</h3><p><strong id="easonPoolCount">878</strong> 首候选，完成后留下你的前 100。</p><button id="enterEason" class="primary-button" type="button">进入陈奕迅榜单 <span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="entry-lane tao-lane">
+            <div class="entry-art" id="taoArt" aria-hidden="true"></div>
+            <div class="entry-copy"><span class="artist-index">02 / R&B & POP</span><h3>陶喆</h3><p><strong id="taoPoolCount">169</strong> 个有效版本，完成后留下你的前 100。</p><button id="enterTao" class="primary-button" type="button">进入陶喆榜单 <span aria-hidden="true">→</span></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="crossover-band" aria-labelledby="crossoverHeading">
+        <div><p class="signal-label">THE CROSSOVER</p><h2 id="crossoverHeading">两边前百完成后，才会打开最终对决</h2><p>100 场。第 100 名对第 100 名，依次打到第 1 名。</p></div>
+        <button id="crossoverButton" class="secondary-button" type="button" disabled>前百未完成</button>
+      </section>
+    </section>
+
+    <section id="selectionView" class="view-panel hidden">
+      <div class="selection-shell">
+        <aside class="selection-rail">
+          <button id="backHomeButton" class="rail-back" type="button">← 回到入口</button>
+          <div class="rail-artist"><span class="signal-label">CURRENT BOARD</span><strong id="selectionArtist">陈奕迅</strong><p id="selectionStatus">前百选拔</p></div>
+          <div class="rail-stat"><span>已确定</span><strong id="selectionCount">0</strong><small>/ 100</small></div>
+          <div class="rail-stat"><span>当前阶段</span><strong id="selectionPhase">淘汰</strong></div>
+          <button id="selectionRestartButton" class="rail-action danger" type="button">重开这张榜</button>
+        </aside>
+        <div class="selection-workspace">
+          <header class="stage-header"><div><p id="selectionKicker" class="signal-label">TOP 100 QUALIFIER</p><h2 id="selectionTitle">留下更想听的那首</h2><p id="selectionRule" class="stage-rule"></p></div><div class="stage-counter"><strong id="selectionNumber">000</strong><span id="selectionTotal">场</span></div></header>
+          <div class="overall-progress"><span id="selectionProgress"></span></div>
+          <div id="selectionGrid" class="song-grid" aria-live="polite"></div>
+          <div class="choice-dock"><div><span id="selectionHint">选一首歌</span><small>试听与选择分开，进度会自动保存</small></div><button id="selectionConfirm" class="primary-button" type="button" disabled>确认留下</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="crossoverView" class="view-panel hidden">
+      <div class="crossover-shell">
+        <header class="crossover-header"><div><p class="signal-label">THE CROSSOVER / 100 MATCHES</p><h1>两张榜单，<br><em>同一个擂台。</em></h1><p>从第 100 名开始，向第 1 名推进。每一场只回答一个问题：这一名，谁更该赢？</p></div><div class="cross-score"><div><span>陈奕迅</span><strong id="crossEasonScore">0</strong></div><b>:</b><div><span>陶喆</span><strong id="crossTaoScore">0</strong></div></div></header>
+        <div class="cross-progress"><span id="crossProgress"></span></div>
+        <div class="cross-meta"><span id="crossRankLabel">RANK 100</span><span id="crossNumber">01 / 100</span></div>
+        <div id="crossoverGrid" class="song-grid"></div>
+        <div class="choice-dock"><div><span id="crossHint">选择本场胜者</span><small>胜者为这一名次的跨歌手冠军</small></div><button id="crossConfirm" class="primary-button" type="button" disabled>确认胜者</button></div>
+      </div>
+    </section>
+
+    <section id="resultView" class="view-panel hidden">
+      <div class="result-shell"><div class="result-art" id="resultArt"></div><div class="result-copy"><p class="signal-label">DUO CUP CHAMPION</p><h1 id="resultTitle">冠军</h1><p id="resultMeta"></p><div class="result-score"><div><span>陈奕迅</span><strong id="resultEasonScore">0</strong></div><b>:</b><div><span>陶喆</span><strong id="resultTaoScore">0</strong></div></div><div class="result-actions"><button id="resultHomeButton" class="primary-button" type="button">回到双歌手杯</button><button id="exportButton" class="secondary-button" type="button">导出全部选择</button></div></div></div>
+      <section class="result-table-section"><div class="section-heading"><div><p class="signal-label">100 RANK BATTLES</p><h2>完整对位结果</h2></div><p>每个名次都保留，冠军不抹掉过程。</p></div><div id="resultTable" class="result-table"></div></section>
+    </section>
+
+    <section id="libraryView" class="view-panel library-view hidden"><header class="page-heading"><div><p class="signal-label">CATALOG</p><h1>两位歌手的曲库</h1></div><p>只展示当前两份前百赛制使用的候选曲目。试听、封面和商店链接来自公开音乐目录。</p></header><div class="library-toolbar"><label class="search-field"><span>搜索</span><input id="librarySearch" type="search" placeholder="歌曲或专辑"></label><div id="libraryFilters" class="segmented-control"><button class="active" type="button" data-filter="all">全部</button><button type="button" data-filter="eason">陈奕迅</button><button type="button" data-filter="tao">陶喆</button></div></div><p id="libraryCount" class="library-count"></p><div id="libraryGrid" class="library-grid"></div></section>
+    <section id="rulesView" class="view-panel rules-view hidden"><header class="page-heading"><div><p class="signal-label">FORMAT</p><h1>一场双榜赛</h1></div><p>每首歌都有固定出场次数，匹配会主动避开重复对手与连续强敌。</p></header><div class="rules-list"><article><span>01</span><div><h2>版本一次定胜负</h2><p>同一首歌的录音室、现场、Remix、Reimagined、Remastered 及重制版本在一场中一次选出代表。国语与粤语改编视为两首独立歌曲，各自进入积分赛；串烧也作为独立歌曲家族，不与其中的单曲合并。</p></div></article><article><span>02</span><div><h2>四选一均衡积分赛</h2><p>通常四首一组，余数用三首组消化，不设轮空，每组胜者统一得 3 分。陈奕迅每首打 2 次，陶喆每首打 3 次；不重复对手，当前前三分开，前十每组最多两首，并补偿累计赛程强度。</p></div></article><article><span>03</span><div><h2>同名次对抗</h2><p>两份积分榜各取前 100。陈奕迅第 100 名对陶喆第 100 名，之后是 99 对 99，一直打到 1 对 1，共 100 场。</p></div></article><article><span>04</span><div><h2>完整保存</h2><p>版本代表、每轮分组、积分结果、最终名次和跨歌手胜负都保存在当前浏览器，可暂停、继续和导出。</p></div></article></div></section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div><audio id="audioPlayer" preload="none"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
